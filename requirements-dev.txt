@@ -4,7 +4,7 @@
 # attacker on shared dev hosts to symlink-trick a test into reading
 # files outside the test's working directory. Local-only, but trivial
 # to fix.
-pytest==9.0.3
+pytest==9.1.0
 pytest-cov==5.0.0
 freezegun==1.5.1
 hypothesis==6.90.0
