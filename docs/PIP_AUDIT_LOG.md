@@ -52,6 +52,37 @@ OSV queries with the helper at the bottom of this file.
   `tests/test_wl_expiration_cleanup.py`) were not in the CI list.
   Both fixed in the same commit.
 
+### 2026-07-18 — Q3 2026 quarterly audit
+
+**Method:** Web-search fallback (OSV API at `api.osv.dev` blocked by network
+proxy in remote agent environment; direct `POST` to the OSV API was attempted
+but all connections rejected with 403). Findings cross-referenced against
+GitHub Advisory Database, Snyk, and CVEdetails via web search.
+
+| Package | Pinned | OSV finding | Notes |
+|---------|--------|-------------|-------|
+| pytest | 9.0.3 | **clean** | CVE-2025-71176 (GHSA-6w46-j5rx-g56g) fixed in ≥9.0.3; our pin is the first safe version. No new advisories found for 9.0.3. |
+| pytest-cov | 5.0.0 | **clean** | No advisories found. |
+| freezegun | 1.5.1 | **clean** | No advisories found. |
+| hypothesis | 6.90.0 | **clean** | No advisories found. |
+| pytest-timeout | 2.1.0 | **clean** | No advisories found. |
+| playwright | 1.60.0 | **clean** | CVE-2025-59288 (GHSA-7mvr-c777-76hp) — browser installer skipped TLS cert verification; fixed in ≥1.55.1. Our pin (1.60.0) is safe. No additional advisories found for 1.60.0. |
+| radon | 6.0.1 | **clean** | No advisories found. |
+
+**Result:** All 7 dev deps clean. No pin changes required.
+
+**Test run:** 952 pure-Python tests passed under pytest 9.0.3 / Python 3.11.15
+(`tests/unit/` + `tests/test_wl_limits.py` + `tests/test_wl_fim_common.py` +
+`tests/test_wl_expiration_cleanup.py`). 1 non-critical warning: invalid escape
+sequence `\`` in docstring at `tests/unit/test_validation.py:155`.
+
+**Blocker note:** `api.osv.dev` was unreachable from the automated agent
+environment (proxy policy denial). Future automated runs should either
+allowlist `api.osv.dev` in the proxy config or use `pip-audit` in a local
+developer environment as the primary method. Web-search fallback is
+intentionally conservative (may miss advisories published since the last
+search-engine crawl).
+
 ## Fallback OSV query helper
 
 When `pip-audit` cannot resolve the requirements file (e.g., a yanked
